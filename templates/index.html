@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Inicio · Mini Blog{% endblock %}
+{% block content %}
+	<div class="d-flex align-items-end justify-content-between mb-3 flex-wrap gap-2">
+		<div>
+			<h2 class="mb-1">Posts recientes</h2>
+			<p class="text-secondary mb-0">Lo último de la comunidad</p>
+		</div>
+		{% if current_user %}
+			<div>
+				<a class="btn btn-primary" href="{{ url_for('create_post') }}">Escribir post</a>
+			</div>
+		{% endif %}
+	</div>
+
+	{% for p in posts %}
+		<article class="card mb-3">
+			<div class="card-body">
+				<h3 class="h5 card-title mb-1">{{ p['title'] }}</h3>
+				<div class="text-secondary small mb-2">Por {{ p['username'] }} · {{ p['created_at'] }}</div>
+				<p class="card-text mb-0" style="white-space: pre-wrap;">{{ p['content'] }}</p>
+			</div>
+		</article>
+	{% else %}
+		<div class="alert alert-secondary">No hay posts aún. {% if current_user %}<a class="alert-link" href="{{ url_for('create_post') }}">Crea el primero</a>.{% endif %}</div>
+	{% endfor %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Post{% endblock %}
+{% block content %}
+	<div class="row justify-content-center">
+		<div class="col-lg-8">
+			<div class="card">
+				<div class="card-body p-4">
+					<h2 class="h4 mb-3">{{ action }} post</h2>
+					<form method="post" class="vstack gap-3">
+						<div>
+							<label for="title" class="form-label">Título</label>
+							<input id="title" name="title" class="form-control" value="{{ post['title'] if post else '' }}" />
+						</div>
+						<div>
+							<label for="content" class="form-label">Contenido</label>
+							<textarea id="content" name="content" class="form-control" rows="8">{{ post['content'] if post else '' }}</textarea>
+						</div>
+						<div class="d-flex gap-2">
+							<button type="submit" class="btn btn-primary">{{ action }}</button>
+							<a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">Cancelar</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
